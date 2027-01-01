@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>atmos-mixer setup</title>
+<link rel="stylesheet" href="setup.css">
+<main>
+  <h1>Set up atmos-mixer</h1>
+
+  <section data-for="start">
+    <p>The plugin needs a helper program on this PC. It runs the AI that separates the instruments, and plays them around you.</p>
+    <dl>
+      <dt>Needs</dt><dd>Windows 11, an NVIDIA graphics card, 12 GB of free space during setup</dd>
+      <dt>Downloads</dt><dd>Up to 3.5 GB, from the official sources</dd>
+      <dt>Goes into</dt><dd>One folder of your Windows user. No administrator rights. It never starts with Windows.</dd>
+      <dt>To remove it</dt><dd>Click the plugin, then Uninstall the helper</dd>
+    </dl>
+    <button id="install">Install</button>
+  </section>
+
+  <section data-for="run">
+    <h2>Now open the downloaded file</h2>
+    <ol>
+      <li>Click <b>atmos-mixer-setup.cmd</b> in Chrome’s downloads, at the top right. If Chrome asks, choose <b>Keep</b>.</li>
+      <li>If Windows asks whether to run it, choose <b>Run</b>.</li>
+    </ol>
+    <p>Keep this page open. It continues by itself.</p>
+    <button id="again" class="quiet">Download the file again</button>
+  </section>
+
+  <section data-for="progress failed">
+    <h2 data-for="progress">Installing</h2>
+    <ul id="steps"></ul>
+    <p data-for="progress">Keep this page and the setup window open. You can use other tabs.</p>
+    <div data-for="failed" role="alert">
+      <h2>Setup stopped</h2>
+      <p id="problem"></p>
+      <button id="retry">Try again</button>
+    </div>
+  </section>
+
+  <section data-for="done" role="status">
+    <h2>Ready</h2>
+    <p>Play a song on YouTube or YouTube Music, click the plugin, and turn on 3D sound. Reload YouTube pages that were already open.</p>
+    <button id="open">Open YouTube</button>
+  </section>
+</main>
+<script type="module" src="setup.js"></script>
+</html>

@@ -1,0 +1,13 @@
+test-songs/
+output/
+graphify-out/
+atmos-out/build/
+helper/.venv/
+__pycache__/
+node_modules/
+extension/dist/
+*.pem
+token.txt
+helper/helper.log*
+.vscode/
+.pytest_cache/

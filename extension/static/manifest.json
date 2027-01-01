@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "atmos-mixer",
+  "version": "0.3.0",
+  "description": "Plays a tab's music as a live 3D mix through a local helper.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkDZE0cjwWleIVh12s+VideWB4anaReUYqRUcTdJK2TT7Uuq82LMpJslU/fLJZer9lJ/TvFyQps2IuoZBbhe7BRpQcfoWXMGHVe7vr2L2DF3fjdz/KvDGXB3/O0eJ4qLI7plw9aEfcKloypYqIdf23o55kI3aYXbvIBLUMdpuD3fMGHPbhcV/Uxn7S8TNhV8szJsmoXeLFDnQIv9wKH5SlpCTr5OvEgI98lHPaanE9oKYROPuf57Q3RM9+jD1uamGiHwzLin+e/0k3GKDzEheHWN6ZoQ0MaGeIT23w3ei8GaO6wm9BcoRl+aaJfOfXUjDvNrAav3gkn+AfoFkAvDGjwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging",
+    "offscreen",
+    "storage",
+    "tabCapture"
+  ],
+  "host_permissions": [
+    "http://localhost:8766/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "atmos-mixer"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

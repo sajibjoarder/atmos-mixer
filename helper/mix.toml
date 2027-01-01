@@ -1,0 +1,73 @@
+# All mixing settings. Edit and re-run; no code changes needed.
+
+[mix]
+intensity = 80            # 0 = close to stereo, 100 = fully separated
+
+[levels_db]               # change one part's loudness
+lead = 0.0
+backing = 0.0
+kick = 0.0
+snare = 0.0
+cymbals = -1.0
+bass = 0.0
+guitar = 0.0
+piano = 0.0
+plucks = 0.0
+pads = 0.0
+high = -1.0
+
+[zones_db]                # loudness by direction. Raise these if the rear or height speakers sound low
+front = 1.5
+side = 1.0
+rear = 4.0
+top = 8.0
+
+[height]
+brightness_db = 6.0       # extra treble in the diffuse height sound. Up-firing speakers need it to sound 'above'
+
+[fill]                    # diffuse copy of the instruments (never vocals, drums or bass), so no direction feels empty
+rear_target_db = -11.0    # the mixer slowly adjusts the copy to reach these levels, relative to the front
+top_target_db = -7.0
+max_level_db = 6.0        # loudest the copy may get, relative to the instruments; -60 turns it off
+
+[positions]               # [azimuth, elevation]; pairs are [left azimuth, right azimuth, elevation]
+lead = [0, 0]
+kick = [0, 0]
+snare = [10, 0]
+backing = [-45, 45, 60]
+cymbals = [-60, 60, 60]
+bass = [-25, 25, 0]
+guitar = [-105, -75, 0]
+piano = [75, 105, 0]
+plucks = [-60, 60, 0]
+pads = [-135, 135, 0]
+high = [-110, 110, 60]   # bright part of guitar, keys and synths
+
+[automix]
+active_db = -30.0         # a part counts as present above this level, relative to the whole mix
+inactive_db = -38.0       # and as missing below this one
+confirm_seconds = 3.0     # a change must last this long
+hold_seconds = 8.0        # minimum time between reassignments
+glide_seconds = 1.5       # time to move to a new position
+front_after_seconds = 8.0 # without singing for this long, the strongest instrument moves to the front
+front_width = 35          # how far left and right of the centre it then plays, in degrees
+
+[confidence]              # share of a part played by its own object; the rest goes to the front
+minimum = 0.60            # when neighbouring AI results disagree
+maximum = 0.85            # when they agree. Lower values make the front fuller
+
+[ambience]
+amount = 0.8              # how much detected reverb is taken out of the dry parts
+level_db = 0.0
+side = 0.35               # energy shares, normalised
+rear = 0.35
+top = 0.30
+
+[bass]
+lfe_db = -14.0            # extra copy of kick and bass below 80 Hz. Keep low: systems add about 10 dB
+lfe_cutoff_hz = 80.0
+
+[safety]
+ceiling_dbtp = -1.0
+max_loudness_change_db = 6.0
+max_tone_change_db = 2.0

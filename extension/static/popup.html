@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>atmos-mixer</title>
+<link rel="stylesheet" href="popup.css">
+<header>
+  <h1>atmos-mixer</h1>
+  <button id="helper" role="switch" aria-checked="false" title="Start or stop the helper program"><span id="helperText"></span><i></i></button>
+</header>
+
+<button id="power" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.8 6.6a7.5 7.5 0 1 0 10.4 0"/></svg>
+  <span><b id="powerText"></b><small id="track"></small></span>
+</button>
+<p id="error" role="alert"></p>
+
+<section id="setup" hidden>
+  <h2 id="setupTitle"></h2>
+  <p id="setupText"></p>
+  <button id="install"></button>
+</section>
+
+<main id="live" hidden>
+  <figure>
+    <svg viewBox="-150 -104 300 208" role="img" aria-label="Map of the sounds around you, seen from above">
+      <circle class="ring" r="74"/><circle class="ring inner" r="37"/>
+      <text y="-93">Front</text><text y="100">Back</text><text x="-98" y="3">L</text><text x="98" y="3">R</text>
+      <path class="you" d="M0 -9 5 -3.5A6.5 6.5 0 1 1 -5 -3.5Z"/>
+      <g id="dots"></g>
+      <text id="mapText" y="28"></text>
+    </svg>
+    <ul id="keys"></ul>
+  </figure>
+
+  <fieldset id="versions"><legend>Version</legend></fieldset>
+
+  <div id="intensityRow">
+    <label for="intensity">How far around you <output id="intensityValue"></output></label>
+    <input id="intensity" type="range" min="0" max="100">
+  </div>
+
+  <details>
+    <summary>Picture and details</summary>
+    <label for="picture">Delay the picture to match the sound <input id="picture" type="checkbox"></label>
+    <label for="sync">Picture fine-tuning <output id="syncValue"></output></label>
+    <input id="sync" type="range" min="-500" max="1000" step="20">
+    <dl><dt>Sound delay</dt><dd id="delay"></dd><dt>Graphics card use</dt><dd id="load"></dd><dt>Dropouts</dt><dd id="dropouts"></dd></dl>
+  </details>
+  <p id="note" role="status"></p>
+</main>
+<footer id="remove" hidden>
+  <button id="removeAsk">Uninstall the helper</button>
+  <div id="removeConfirm" hidden><span>Remove the helper and the AI from this PC?</span><button id="removeYes">Uninstall</button><button id="removeNo">Keep</button></div>
+</footer>
+<script type="module" src="popup.js"></script>
+</html>
